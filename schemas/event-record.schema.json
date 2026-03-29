@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper-to-gut/event-record.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "timestamp_utc",
+    "actor",
+    "command",
+    "dry_run",
+    "paper_id",
+    "changes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "event_id": { "type": "string" },
+    "event_type": { "type": "string" },
+    "timestamp_utc": { "type": "string" },
+    "actor": { "type": "string" },
+    "command": { "type": "string" },
+    "dry_run": { "type": "boolean" },
+    "paper_id": { "type": ["string", "null"] },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "before_sha256", "after_sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "before_sha256": { "type": ["string", "null"] },
+          "after_sha256": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+coverage/
+.tmp/
+*.log
+
+paper-to-gut-tutor.code-workspace

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper-to-gut/graph-edges.schema.json",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_by": { "type": "string" },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "type", "label", "dedupe_key", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "type": {
+            "enum": ["builds_on", "improves", "contradicts", "shares_concept", "same_author", "custom"]
+          },
+          "label": { "type": "string" },
+          "dedupe_key": { "type": "string" },
+          "provenance": {
+            "type": "object",
+            "required": ["mode", "rule", "details"],
+            "additionalProperties": false,
+            "properties": {
+              "mode": { "enum": ["generated", "manual"] },
+              "rule": { "type": "string" },
+              "details": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

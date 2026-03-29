@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "workspace_version": "v1-hardening",
+  "storage": {
+    "papers_dir": "papers",
+    "graph_dir": "graph",
+    "events_log": "events.log.jsonl"
+  },
+  "workflow": {
+    "confirmation_required": true,
+    "canonical_paper_source": "papers/<slug>/metadata.json"
+  },
+  "web_ui": {
+    "mode": "read_only"
+  }
+}
