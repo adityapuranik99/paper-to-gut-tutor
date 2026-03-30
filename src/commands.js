@@ -183,6 +183,10 @@ export async function cmdGenerateBlog(rootPath, args = {}) {
   const metadata = await loadMetadata(rootPath, slug);
   const understanding = await loadUnderstanding(rootPath, slug);
 
+  if (metadata.status !== 'blog_draft') {
+    assertValidTransition(metadata.status, 'blog_draft');
+  }
+
   const article = generateArticleMarkdown(metadata, understanding, args.content_type || 'conceptual-explainer');
   const promo = generatePromoMarkdown(metadata);
   const specs = generateDiagramSpecsMarkdown(metadata);
@@ -209,10 +213,6 @@ export async function cmdGenerateBlog(rootPath, args = {}) {
         }
       }
     };
-  }
-
-  if (metadata.status !== 'blog_draft') {
-    assertValidTransition(metadata.status, 'blog_draft');
   }
 
   const updatedMetadata = {

@@ -1,0 +1,36 @@
+{
+  "arxiv": "1706.03762",
+  "authors": [
+    "Gomez",
+    "Jones",
+    "Kaiser",
+    "Parmar",
+    "Polosukhin",
+    "Shazeer",
+    "Uszkoreit",
+    "Vaswani"
+  ],
+  "concepts": [
+    "multi-head-attention",
+    "positional-encoding",
+    "self-attention"
+  ],
+  "created": "2026-03-30",
+  "custom_annotations": [],
+  "id": "1706-03762",
+  "last_chat": "2026-03-29",
+  "lineage": {
+    "builds_on": [],
+    "inspired": []
+  },
+  "schema_version": 1,
+  "status": "blog_draft",
+  "tags": [
+    "attention",
+    "seq2seq",
+    "transformer"
+  ],
+  "title": "Attention Is All You Need",
+  "venue": "NeurIPS",
+  "year": 2017
+}

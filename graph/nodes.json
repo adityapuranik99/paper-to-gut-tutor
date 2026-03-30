@@ -1,5 +1,40 @@
 {
-  "generated_by": "paper-to-gut-cli",
-  "nodes": [],
+  "generated_by": "paper-to-gut-cli/derive-graph-v1",
+  "nodes": [
+    {
+      "concepts": [
+        "multi-head-attention",
+        "positional-encoding",
+        "self-attention"
+      ],
+      "id": "1706-03762",
+      "last_chat": "2026-03-29",
+      "status": "blog_draft",
+      "tags": [
+        "attention",
+        "seq2seq",
+        "transformer"
+      ],
+      "title": "Attention Is All You Need",
+      "year": 2017
+    },
+    {
+      "concepts": [
+        "io-aware-attention",
+        "memory-efficiency",
+        "self-attention"
+      ],
+      "id": "2205-14135",
+      "last_chat": "2026-03-30",
+      "status": "ingested",
+      "tags": [
+        "attention",
+        "gpu",
+        "systems"
+      ],
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention",
+      "year": 2022
+    }
+  ],
   "schema_version": 1
 }

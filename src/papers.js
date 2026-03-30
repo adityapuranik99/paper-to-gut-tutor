@@ -207,6 +207,7 @@ export async function writePaperSkeleton(rootPath, slug, metadata) {
   changes.push({ path: files.understanding, ...(await writeTextFileIfChanged(files.understanding, createUnderstandingTemplate(metadata.id, metadata.title))) });
   changes.push({ path: files.article, ...(await writeTextFileIfChanged(files.article, '# Draft\n\n[TODO]\n')) });
   changes.push({ path: files.promo, ...(await writeTextFileIfChanged(files.promo, '[TODO]\n')) });
+  changes.push({ path: files.diagramSpecs, ...(await writeTextFileIfChanged(files.diagramSpecs, '# Diagram Specs\n\n[TODO]\n')) });
   changes.push({ path: files.modelPy, ...(await writeTextFileIfChanged(files.modelPy, createModelTemplate())) });
   changes.push({ path: files.trainPy, ...(await writeTextFileIfChanged(files.trainPy, createTrainTemplate())) });
 

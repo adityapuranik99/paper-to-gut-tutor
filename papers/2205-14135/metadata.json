@@ -1,0 +1,35 @@
+{
+  "arxiv": "2205.14135",
+  "authors": [
+    "Atri Rudra",
+    "Christopher Re",
+    "Dan Fu",
+    "Stefano Ermon",
+    "Tri Dao"
+  ],
+  "concepts": [
+    "io-aware-attention",
+    "memory-efficiency",
+    "self-attention"
+  ],
+  "created": "2026-03-30",
+  "custom_annotations": [],
+  "id": "2205-14135",
+  "last_chat": "2026-03-30",
+  "lineage": {
+    "builds_on": [
+      "1706-03762"
+    ],
+    "inspired": []
+  },
+  "schema_version": 1,
+  "status": "ingested",
+  "tags": [
+    "attention",
+    "gpu",
+    "systems"
+  ],
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention",
+  "venue": "",
+  "year": 2022
+}

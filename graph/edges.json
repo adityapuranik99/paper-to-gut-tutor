@@ -1,5 +1,30 @@
 {
-  "edges": [],
-  "generated_by": "paper-to-gut-cli",
+  "edges": [
+    {
+      "dedupe_key": "1706-03762|2205-14135|shares_concept|concept_overlap",
+      "label": "Shared concepts: self-attention",
+      "provenance": {
+        "details": "overlap_count=1",
+        "mode": "generated",
+        "rule": "concept_overlap"
+      },
+      "source": "1706-03762",
+      "target": "2205-14135",
+      "type": "shares_concept"
+    },
+    {
+      "dedupe_key": "2205-14135|1706-03762|builds_on|lineage_builds_on",
+      "label": "Declared in metadata.lineage.builds_on",
+      "provenance": {
+        "details": "edge declared in paper metadata",
+        "mode": "manual",
+        "rule": "lineage_builds_on"
+      },
+      "source": "2205-14135",
+      "target": "1706-03762",
+      "type": "builds_on"
+    }
+  ],
+  "generated_by": "paper-to-gut-cli/derive-graph-v1",
   "schema_version": 1
 }

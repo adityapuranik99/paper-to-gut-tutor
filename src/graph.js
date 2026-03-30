@@ -115,6 +115,8 @@ function buildDeclaredLineageEdges(metadataList) {
       );
     }
 
+    // lineage.inspired maps to edge type "improves" — there is no "inspired" edge type;
+    // "improves" is the closest semantic match in the EDGE_TYPES enum.
     for (const inspired of metadata.lineage.inspired) {
       const target = normalizeToken(inspired);
       if (!target) continue;

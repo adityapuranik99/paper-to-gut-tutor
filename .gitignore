@@ -2,6 +2,8 @@ node_modules/
 .DS_Store
 coverage/
 .tmp/
+# Intentionally ignore event audit trail and other logs (events.log.jsonl is local-only)
 *.log
+*.log.jsonl
 
 paper-to-gut-tutor.code-workspace
