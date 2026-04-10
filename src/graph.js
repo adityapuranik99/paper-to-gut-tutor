@@ -105,7 +105,7 @@ function buildDeclaredLineageEdges(metadataList) {
           source: metadata.id,
           target,
           type: 'builds_on',
-          label: 'Declared in metadata.lineage.builds_on',
+          label: `Builds on: ${target}`,
           provenance: {
             mode: 'manual',
             rule: 'lineage_builds_on',
@@ -126,7 +126,7 @@ function buildDeclaredLineageEdges(metadataList) {
           source: metadata.id,
           target,
           type: 'improves',
-          label: 'Declared in metadata.lineage.inspired',
+          label: `Improves on: ${target}`,
           provenance: {
             mode: 'manual',
             rule: 'lineage_inspired',

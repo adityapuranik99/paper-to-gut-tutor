@@ -14,7 +14,7 @@
     },
     {
       "dedupe_key": "2205-14135|1706-03762|builds_on|lineage_builds_on",
-      "label": "Declared in metadata.lineage.builds_on",
+      "label": "Builds on: 1706-03762",
       "provenance": {
         "details": "edge declared in paper metadata",
         "mode": "manual",
