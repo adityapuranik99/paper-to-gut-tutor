@@ -31,6 +31,8 @@
 
 **Why amber:** Highlighter on paper. Warm, academic, never cold. Connects the digital UI to the physical act of reading and annotating.
 
+**Paper texture:** `--bg` can carry a subtle 4×4 SVG dot-grid texture on the body and paper chrome. It should read as grain, not decoration.
+
 ---
 
 ## Typography
@@ -45,6 +47,10 @@
 
 **Chrome:** 13–14px sans-serif. Never serif for navigation or metadata.
 
+**Paper hero:** The paper title belongs in the reading area, not only in the topbar. Use a dedicated serif hero with a large headline (`clamp(2.6rem, 6vw, 4.8rem)`), serif byline, and compact uppercase metadata strip above the tab panels.
+
+**Labels:** Section labels, table headers, tabs, chat roles, and metadata labels should be more committed: 10px uppercase sans, heavy weight, roughly `0.16em` tracking. They should feel engraved, not timid.
+
 ---
 
 ## Spacing
@@ -57,12 +63,14 @@ Content inner padding: `32px 24px 64px`. Full-width views: `24px 28px 64px`.
 
 ## Elevation & Depth
 
-Flat design. No heavy drop shadows. Surfaces are distinguished by:
+Flat design. No soft shadows. Surfaces are distinguished by:
 - Background color difference (sidebar vs page vs card)
 - 1px borders using `--border` or `--border-mid`
 - Subtle warm color steps (not grays)
 
 Cards: `background: #FFFFFF; border: 1px solid var(--border); border-radius: 6px`
+
+**Tactile exception:** Interactive-feeling cards and connection rows may use a hard offset hover shadow: `box-shadow: 4px 4px 0 0 #1C1917` with `transform: translate(-2px, -2px)`. This is the one intentionally assertive depth cue in the system.
 
 ---
 
@@ -140,6 +148,7 @@ Graph nodes: filled circle with `fill-opacity: 0.18` + colored stroke. Feels lig
 - Border-bottom style, not pill/box style
 - Active tab: `border-bottom: 2px solid var(--accent); color: var(--accent-hover)`
 - Inactive: `color: var(--ink-muted)`
+- Label treatment: uppercase 10px sans with strong tracking
 - State persisted in `localStorage` key `paper-tab`
 - Tabs: Overview / Understanding / Article / Code / Connections / Chat
 
@@ -168,7 +177,7 @@ Graph nodes: filled circle with `fill-opacity: 0.18` + colored stroke. Feels lig
 ## Library Table
 
 - `border-collapse: collapse`, no outer border — let rows breathe
-- Sticky `thead` with uppercase 11px labels
+- Sticky `thead` with uppercase 10px labels and strong tracking
 - Row hover: `background: #F5F4F1`
 - Paper title links: `font-weight: 600`, no underline, hover → `--accent-hover`
 

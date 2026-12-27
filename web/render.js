@@ -91,11 +91,14 @@ const DESIGN_CSS = `
     --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
     --radius: 6px;
     --radius-sm: 4px;
+    --label-track: 0.16em;
+    --bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%231C1917' fill-opacity='0.045' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'/%3E%3C/svg%3E");
   }
 
   html, body {
     height: 100%;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--bg-texture);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 15px;
@@ -250,10 +253,10 @@ const DESIGN_CSS = `
   .sidebar-section-label {
     padding: 10px 12px 4px;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-weight: 800;
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-mid);
     white-space: nowrap;
     overflow: hidden;
     opacity: 1;
@@ -344,7 +347,8 @@ const DESIGN_CSS = `
     gap: 12px;
     padding: 10px 24px;
     border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--bg-texture);
     flex-shrink: 0;
     min-height: 48px;
   }
@@ -365,11 +369,15 @@ const DESIGN_CSS = `
   }
 
   .breadcrumb {
-    font-size: 12px;
+    font-size: 10px;
     color: var(--ink-muted);
     display: flex;
     align-items: center;
     gap: 6px;
+    font-weight: 800;
+    letter-spacing: var(--label-track);
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .breadcrumb a {
@@ -544,14 +552,21 @@ const DESIGN_CSS = `
     border-radius: var(--radius);
     padding: 20px;
     margin-bottom: 16px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-mid);
+    box-shadow: 4px 4px 0 0 var(--ink);
+    transform: translate(-2px, -2px);
   }
 
   .card-title {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
+    letter-spacing: var(--label-track);
+    color: var(--ink-mid);
     margin-bottom: 10px;
     font-family: var(--font-sans);
   }
@@ -565,10 +580,13 @@ const DESIGN_CSS = `
   }
 
   .meta-label {
-    font-weight: 600;
+    font-weight: 800;
+    font-size: 10px;
     color: var(--ink-muted);
     font-family: var(--font-sans);
     white-space: nowrap;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .meta-value {
@@ -582,7 +600,8 @@ const DESIGN_CSS = `
     gap: 0;
     border-bottom: 1px solid var(--border);
     padding: 0 24px;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--bg-texture);
     flex-shrink: 0;
     overflow-x: auto;
   }
@@ -593,14 +612,16 @@ const DESIGN_CSS = `
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
-    padding: 10px 14px;
+    padding: 11px 14px 10px;
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 10px;
+    font-weight: 800;
     color: var(--ink-muted);
     white-space: nowrap;
     transition: color 0.1s, border-color 0.1s;
     font-family: var(--font-sans);
+    letter-spacing: var(--label-track);
+    text-transform: uppercase;
     margin-bottom: -1px;
   }
 
@@ -652,11 +673,11 @@ const DESIGN_CSS = `
   .lib-table thead th {
     text-align: left;
     padding: 8px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--ink-mid);
     border-bottom: 2px solid var(--border);
     background: var(--bg);
     position: sticky;
@@ -779,11 +800,11 @@ const DESIGN_CSS = `
 
   /* === Section headings === */
   .section-heading {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-mid);
     margin-bottom: 12px;
     font-family: var(--font-sans);
   }
@@ -814,22 +835,26 @@ const DESIGN_CSS = `
     background: var(--bg-card);
     border: 1px solid var(--border);
     margin-bottom: 6px;
-    transition: border-color 0.1s;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   }
 
   .connection-item:hover {
     border-color: var(--border-mid);
+    box-shadow: 4px 4px 0 0 var(--ink);
+    transform: translate(-2px, -2px);
   }
 
   .connection-type {
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 10px;
+    font-weight: 800;
     padding: 2px 7px;
     border-radius: 3px;
     background: var(--bg-subtle);
     color: var(--ink-muted);
     border: 1px solid var(--border);
     white-space: nowrap;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   /* === Chat messages === */
@@ -842,10 +867,10 @@ const DESIGN_CSS = `
 
   .chat-role {
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
+    font-weight: 800;
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-mid);
     margin-bottom: 3px;
   }
 
@@ -890,11 +915,11 @@ const DESIGN_CSS = `
   }
 
   .filter-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-mid);
     white-space: nowrap;
     min-width: 52px;
     flex-shrink: 0;
@@ -957,6 +982,61 @@ const DESIGN_CSS = `
 
   .clear-btn:hover { color: var(--ink-mid); }
 
+  .paper-hero {
+    margin-bottom: 26px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-mid);
+  }
+
+  .paper-kicker {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 10px;
+    font-family: var(--font-sans);
+  }
+
+  .paper-hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 12px;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+
+  .paper-byline {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-mid);
+    margin-bottom: 12px;
+    max-width: var(--content-max);
+  }
+
+  .paper-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    font-family: var(--font-sans);
+    color: var(--ink-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .paper-meta-id {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+
   /* === Responsive === */
   @media (max-width: 640px) {
     .sidebar {
@@ -969,6 +1049,11 @@ const DESIGN_CSS = `
       width: 0;
       min-width: 0;
       border-right: none;
+    }
+
+    .paper-hero-title {
+      max-width: none;
+      font-size: clamp(2.1rem, 12vw, 3.2rem);
     }
   }
 `;
@@ -1534,7 +1619,7 @@ export async function renderPaperView(rootPath, slug) {
     <div class="breadcrumb">
       <a href="/library">Library</a>
       <span>›</span>
-      <span style="color:var(--ink)">${escapeHtml(metadata.title)}</span>
+      <span style="color:var(--ink);font-family:var(--font-mono)">${escapeHtml(metadata.id)}</span>
     </div>
     <span class="status-badge" style="background:${dotColor}22;color:${dotColor}">${escapeHtml(statusLabel)}</span>
   `;
@@ -1655,7 +1740,25 @@ export async function renderPaperView(rootPath, slug) {
     `).join('')}
   `;
 
+  const paperHeroMeta = [
+    metadata.venue,
+    String(metadata.year),
+    metadata.arxiv ? `arXiv ${metadata.arxiv}` : '',
+    metadata.id
+  ].filter(Boolean);
+
   const bodyHtml = `
+    <header class="paper-hero">
+      <div class="paper-kicker">Paper</div>
+      <h1 class="paper-hero-title">${escapeHtml(metadata.title)}</h1>
+      <p class="paper-byline">${escapeHtml(metadata.authors.join(', '))}</p>
+      <div class="paper-meta">
+        ${paperHeroMeta.map(item => {
+          const className = item === metadata.id ? 'paper-meta-id' : '';
+          return `<span class="${className}">${escapeHtml(item)}</span>`;
+        }).join('')}
+      </div>
+    </header>
     <div id="tab-overview" class="tab-panel">${overviewHtml}</div>
     <div id="tab-understanding" class="tab-panel">${understandingHtml}</div>
     <div id="tab-article" class="tab-panel">${articleHtml}</div>
